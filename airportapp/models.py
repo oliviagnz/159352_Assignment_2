@@ -1,4 +1,5 @@
 from django.db import models
+from datetime import datetime, time
 
 # Create your models here.
 class Airport(models.Model):
@@ -13,10 +14,10 @@ class Schedule(models.Model):
     flightNumber = models.IntegerField()
     origin = models.ForeignKey('Airport', related_name='origin' ,on_delete=models.CASCADE)
     destination = models.ForeignKey('Airport', related_name='destination' ,on_delete=models.CASCADE)
-    departureDate = models.DateTimeField(default='2000-01-01 00:00:00.0')
-    arrivalDate = models.DateTimeField(default='2000-01-01 00:00:00.0')
-    flightTime = models.TimeField(default='00:00:00.0')
-    seats = models.IntegerField(default = 0)
+    departureDate = models.DateTimeField()
+    arrivalDate = models.DateTimeField()
+    flightTime = models.TimeField()
+    seats = models.IntegerField()
     class Meta:
         db_table = 'Schedule'
 
