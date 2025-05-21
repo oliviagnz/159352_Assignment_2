@@ -9,6 +9,9 @@ from airportapp.models import Airport, Booking, Schedule
 def hello(request):
     return render(request, 'index.html', {})
 
+def search_form(request):
+    return render(request, 'searchform.html', {})
+
 @csrf_exempt
 def search(request):
     start_date = request.GET.get('start_date')
@@ -27,6 +30,7 @@ def airports(request):
     for airport in Airport.objects.all():
         airport_data[airport.code] = airport.name, airport.region
     return JsonResponse(airport_data)
+
 
 @csrf_exempt
 def book(request):
