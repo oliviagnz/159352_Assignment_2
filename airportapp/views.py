@@ -39,6 +39,9 @@ def airports(request):
 def booking_page(request):
     return render(request, 'booking.html', {})
 
+def details_page(request):
+    return render(request, 'details.html', {})
+
 def num_bookings(request):
     x = 0
     for booking in Booking.objects.all():

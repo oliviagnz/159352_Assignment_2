@@ -77,10 +77,10 @@ async function display_results(results) {
     let ids = [];
     let flights = [];
     for(let result in results){
-        document.getElementById('results').innerHTML += result;
         ids.push("" + result);
         flights.push(results[result]);
     }
+    document.getElementById('results').innerHTML = "Loading...";
     let results_html = "";
     for(let i = 0; i < flights.length; i++){
         let req = JSON.stringify({scheduleID: ids[i]});
@@ -184,7 +184,12 @@ async function populate_options() {
     document.getElementById("destination").innerHTML = destinations;
 }
 
-function display_booking() {
+async function display_booking() {
     document.getElementById("searchdisp").classList.remove("active");
     document.getElementById("bookingdisp").classList.add("active");
+    document.getElementById('content').innerHTML = await fetch('airportapp/details_page').then(
+        (response) => {
+            return response.text();
+        }
+    );
 }
