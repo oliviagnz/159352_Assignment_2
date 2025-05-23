@@ -68,6 +68,13 @@ def customer_bookings(request):
         bookings[booking.bookingID] = booking.bookingID, booking.schedule_id, booking.customer_id
     return JsonResponse(bookings)
 
+@csrf_exempt
+def flight_details(request):
+    schedule_id = json.loads(request.body)['scheduleID']
+    schedule = {}
+    for flight in Schedule.objects.filter(scheduleID=schedule_id):
+        schedule[flight.scheduleID] = flight.scheduleID, flight.origin.code, flight.destination.code, flight.flightNumber, flight.departureDate, flight.arrivalDate, flight.flightTime, flight.seats
+    return JsonResponse(schedule)
 
 @csrf_exempt
 def seats_available(request):

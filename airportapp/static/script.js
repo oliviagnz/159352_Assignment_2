@@ -47,8 +47,17 @@ async function viewbookings(){
     console.log(bookings);
     let html_string = "";
     for (let booking in bookings){
+        let flight_details_JSON = await fetch('airportapp/flight_details', {method: 'POST', body: JSON.stringify({scheduleID: bookings[booking][1]})}).then(
+            (response) => {
+                return response.json();
+            }
+        );
+        let flight_details = [];
+        for(let x in flight_details_JSON){
+            flight_details = flight_details_JSON[x];
+        }
         html_string += "<p>Booking ID = " + bookings[booking][0] +"</p>";
-        html_string += "<p>Flight ID = " + bookings[booking][1] +"</p>";
+        html_string += "<p>Flight = " + flight_details +"</p>";
     }
     document.getElementById("my_bookings").innerHTML = html_string;
 }
