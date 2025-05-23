@@ -1,8 +1,10 @@
+import json
+
 from django.shortcuts import render
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from airportapp.models import Airport, Booking, Schedule
+from airportapp.models import Airport, Booking, Schedule, Customer
 
 
 # Create your views here.
@@ -37,19 +39,39 @@ def airports(request):
 def booking_page(request):
     return render(request, 'booking.html', {})
 
+def num_bookings(request):
+    x = 0
+    for booking in Booking.objects.all():
+        x += 1
+    return JsonResponse({'id': x})
+
+def get_schedule_by_id(sched_id):
+    result = 0
+    for schedule in Schedule.objects.filter(scheduleID=sched_id):
+        result = schedule
+    return result
+
+def get_customer_by_id(customer_id):
+    result = 0
+    for customer in Customer.objects.filter(customerID=customer_id):
+        result = customer
+    return result
+
 @csrf_exempt
 def book(request):
+    print("TEST!!!!!!!")
+    print(json.loads(request.body))
+    data = json.loads(request.body)
     booking = Booking(
-        bookingID = request.POST['bookingID'],
-        customerID = request.POST['customerID'],
-        scheduleID = request.POST['scheduleID'],
+        bookingID = data['bookingID'],
+        customer = get_customer_by_id(data['customerID']),
+        schedule = get_schedule_by_id(data['scheduleID']),
     )
-
     booking.save()
 
-    booking_id = request.POST['bookingID']
-    customer_id = request.POST['customerID']
-    schedule_id = request.POST['scheduleID']
+    booking_id = data['bookingID']
+    customer_id = data['customerID']
+    schedule_id = data['scheduleID']
 
     return JsonResponse(
         {

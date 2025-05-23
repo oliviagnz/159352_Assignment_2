@@ -34,11 +34,32 @@ function originchecked(){
 
 async function book(flight_id){
     let customer_id = document.getElementById('custid').value;
-    console.log(flight_id + " " + customer_id);
+    let bookings_json = await fetch('airportapp/num_bookings').then(
+        (response) => {
+            return response.json();
+        }
+    );
+    let booking_id = bookings_json.id;
+    let booking_object = {
+        bookingID: booking_id,
+        customerID: customer_id,
+        scheduleID: flight_id
+    };
+    let request = JSON.stringify(booking_object);
+    let resp = await fetch('airportapp/book', {method: "POST", body: request}).then(
+        (response) => {
+            return response;
+        }
+    );
+    if(!resp.ok){
+        document.getElementById('content').innerHTML += "<p class='text-danger'>There was an issue creating your booking, make sure your customer ID is correct.</p>";
+
+    } else{
+        await display_search();
+    }
 }
 
 async function booking_page(id){
-    console.log(id);
     document.getElementById('content').innerHTML = await fetch('airportapp/booking_page').then(
         (response) => {
             return response.text();
@@ -48,7 +69,6 @@ async function booking_page(id){
 }
 
 async function display_results(results) {
-    console.log("what");
     document.getElementById("content").innerHTML = await fetch('airportapp/search_results').then(
         (response) => {
             return response.text();
@@ -107,13 +127,11 @@ async function submit_search(){
         }
      }
      let request = '/airportapp/search?start_date=' + start_date + '&end_date=' + end_date + '&origin=' + origin + '&destination=' + destination;
-     console.log(request);
      let results = await fetch(request).then(
          (response) => {
              return response.json();
          }
      );
-     console.log(results);
      await display_results(results);
 
 }
