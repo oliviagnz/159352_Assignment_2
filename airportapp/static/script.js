@@ -83,6 +83,12 @@ async function display_results(results) {
     }
     let results_html = "";
     for(let i = 0; i < flights.length; i++){
+        let req = JSON.stringify({scheduleID: ids[i]});
+        let available_seats = await fetch('seats_available', {method: "POST", body: req}).then(
+            (response) => {
+                return response.json();
+            }
+        )
         results_html += "<div id='" + ids[i] + "'>" + flights[i];
         results_html += "<p>";
         results_html += "From: " + flights[i][0] + " to: " + flights[i][1];
@@ -95,12 +101,17 @@ async function display_results(results) {
         results_html += "<br>";
         results_html += "Flight Duration: " + flights[i][5]
         results_html += "<br>";
-        results_html += "Seats available: [IMPLEMENT] / " + flights[i][6];
+        results_html += "Seats available: " + available_seats['available'] + " / " + flights[i][6];
         results_html += "</p>";
-        results_html += "<button onclick='booking_page(";
+        results_html += "<button "
+        if (available_seats['available'] <= 0){
+            results_html += "disabled=true ";
+        }
+        results_html += "onclick='booking_page(";
         results_html += '"' + ids[i] + '"';
         results_html += ")'>Book</button>";
         results_html += "</div>";
+
     }
     document.getElementById('results').innerHTML = results_html;
 
