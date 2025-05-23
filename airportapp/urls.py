@@ -7,4 +7,5 @@ urlpatterns = [
     path('search', views.search, name='search'),
     path('book', views.book, name='book'),
     path('searchform', views.search_form, name='searchform'),
+    path('search_results', views.display_search_results, name='search_results'),
 ]

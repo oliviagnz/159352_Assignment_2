@@ -12,6 +12,9 @@ def hello(request):
 def search_form(request):
     return render(request, 'searchform.html', {})
 
+def display_search_results(request):
+    return render(request, 'searchresults.html', {})
+
 @csrf_exempt
 def search(request):
     start_date = request.GET.get('start_date')

@@ -31,6 +31,41 @@ function originchecked(){
          }
      }
 }
+async function display_results(results) {
+    console.log("what");
+    document.getElementById("content").innerHTML = await fetch('airportapp/search_results').then(
+        (response) => {
+            return response.text();
+        }
+    );
+    let ids = [];
+    let flights = [];
+    for(let result in results){
+        document.getElementById('results').innerHTML += result;
+        ids.push("" + result);
+        flights.push(results[result]);
+    }
+    let results_html = "";
+    for(let i = 0; i < flights.length; i++){
+        results_html += "<div id='" + ids[i] + "'>" + flights[i];
+        results_html += "<p>";
+        results_html += "From: " + flights[i][0] + " to: " + flights[i][1];
+        results_html += "<br>";
+        results_html += "Flight number: " + flights[i][2];
+        results_html += "<br>";
+        results_html += "Departure Date: " + flights[i][3];
+        results_html += "<br>";
+        results_html += "Arrival Date: " + flights[i][4];
+        results_html += "<br>";
+        results_html += "Flight Duration: " + flights[i][5]
+        results_html += "<br>";
+        results_html += "Seats available: [IMPLEMENT] / " + flights[i][6];
+        results_html += "</p>";
+        results_html += "</div>";
+    }
+    document.getElementById('results').innerHTML = results_html;
+
+}
 
 async function submit_search(){
     let form = document.getElementById("form");
@@ -60,6 +95,7 @@ async function submit_search(){
          }
      );
      console.log(results);
+     await display_results(results);
 
 }
 
