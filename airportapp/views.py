@@ -34,6 +34,8 @@ def airports(request):
         airport_data[airport.code] = airport.name, airport.region
     return JsonResponse(airport_data)
 
+def booking_page(request):
+    return render(request, 'booking.html', {})
 
 @csrf_exempt
 def book(request):

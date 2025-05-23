@@ -31,6 +31,22 @@ function originchecked(){
          }
      }
 }
+
+async function book(flight_id){
+    let customer_id = document.getElementById('custid').value;
+    console.log(flight_id + " " + customer_id);
+}
+
+async function booking_page(id){
+    console.log(id);
+    document.getElementById('content').innerHTML = await fetch('airportapp/booking_page').then(
+        (response) => {
+            return response.text();
+        }
+    );
+    document.getElementById('content').innerHTML += "<button onClick=\'book(" + id + ")\'>Confirm</button>\n";
+}
+
 async function display_results(results) {
     console.log("what");
     document.getElementById("content").innerHTML = await fetch('airportapp/search_results').then(
@@ -61,6 +77,9 @@ async function display_results(results) {
         results_html += "<br>";
         results_html += "Seats available: [IMPLEMENT] / " + flights[i][6];
         results_html += "</p>";
+        results_html += "<button onclick='booking_page(";
+        results_html += '"' + ids[i] + '"';
+        results_html += ")'>Book</button>";
         results_html += "</div>";
     }
     document.getElementById('results').innerHTML = results_html;
