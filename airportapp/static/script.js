@@ -32,6 +32,27 @@ function originchecked(){
      }
 }
 
+async function viewbookings(){
+    let customerid = document.getElementById('customerid').value;
+    let request = JSON.stringify({customerID: customerid});
+    let bookings = [];
+    let bookings_json = await fetch('airportapp/customer_bookings', {method: 'POST', body: request}).then(
+        (response) => {
+            return response.json();
+        }
+    );
+    for (let booking in bookings_json){
+        bookings.push(bookings_json[booking]);
+    }
+    console.log(bookings);
+    let html_string = "";
+    for (let booking in bookings){
+        html_string += "<p>Booking ID = " + bookings[booking][0] +"</p>";
+        html_string += "<p>Flight ID = " + bookings[booking][1] +"</p>";
+    }
+    document.getElementById("my_bookings").innerHTML = html_string;
+}
+
 async function book(flight_id){
     let customer_id = document.getElementById('custid').value;
     let bookings_json = await fetch('airportapp/num_bookings').then(
@@ -105,11 +126,12 @@ async function display_results(results) {
         results_html += "</p>";
         results_html += "<button "
         if (available_seats['available'] <= 0){
-            results_html += "disabled=true ";
+            results_html += "disabled=true>No Available Seats</button>";
+        } else{
+            results_html += "onclick='booking_page(";
+            results_html += '"' + ids[i] + '"';
+            results_html += ")'>Book</button>";
         }
-        results_html += "onclick='booking_page(";
-        results_html += '"' + ids[i] + '"';
-        results_html += ")'>Book</button>";
         results_html += "</div>";
 
     }

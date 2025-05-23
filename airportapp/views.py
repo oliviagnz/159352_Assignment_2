@@ -61,6 +61,15 @@ def get_customer_by_id(customer_id):
     return result
 
 @csrf_exempt
+def customer_bookings(request):
+    customer_id = json.loads(request.body)['customerID']
+    bookings = {}
+    for booking in Booking.objects.filter(customer_id=customer_id):
+        bookings[booking.bookingID] = booking.bookingID, booking.schedule_id, booking.customer_id
+    return JsonResponse(bookings)
+
+
+@csrf_exempt
 def seats_available(request):
     schedule_id = json.loads(request.body)['scheduleID']
     booked = 0
