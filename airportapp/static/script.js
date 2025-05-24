@@ -32,6 +32,16 @@ function originchecked(){
      }
 }
 
+async function cancel(id){
+    let request = JSON.stringify({bookingID: id});
+    let resp = await fetch('airportapp/delete_booking', {method: 'POST', body: request}).then(
+        (response) => {
+            return response;
+        }
+    );
+    console.log(resp);
+}
+
 async function viewbookings(){
     let customerid = document.getElementById('customerid').value;
     let request = JSON.stringify({customerID: customerid});
@@ -44,7 +54,6 @@ async function viewbookings(){
     for (let booking in bookings_json){
         bookings.push(bookings_json[booking]);
     }
-    console.log(bookings);
     let html_string = "";
     for (let booking in bookings){
         let flight_details_JSON = await fetch('airportapp/flight_details', {method: 'POST', body: JSON.stringify({scheduleID: bookings[booking][1]})}).then(
@@ -58,6 +67,9 @@ async function viewbookings(){
         }
         html_string += "<p>Booking ID = " + bookings[booking][0] +"</p>";
         html_string += "<p>Flight = " + flight_details +"</p>";
+        html_string += "<button onclick='cancel(";
+        html_string += bookings[booking][0];
+        html_string += ")'>Cancel Booking</button>";
     }
     document.getElementById("my_bookings").innerHTML = html_string;
 }

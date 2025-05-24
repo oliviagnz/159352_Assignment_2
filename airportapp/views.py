@@ -109,6 +109,13 @@ def book(request):
         }
     )
 
+@csrf_exempt
+def delete_booking(request):
+    booking_id = json.loads(request.body)['bookingID']
+    booking = Booking.objects.get(bookingID=booking_id)
+    booking.delete()
+    return JsonResponse({})
+
 
 
 
