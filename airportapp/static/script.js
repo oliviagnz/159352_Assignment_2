@@ -40,6 +40,11 @@ async function cancel(id){
         }
     );
     console.log(resp);
+    if(resp.ok){
+        await viewbookings();
+    } else {
+        document.getElementById("my_bookings").innerHTML += "<p class='text-danger'>There was an error cancelling your booking, please try again.</p>";
+    }
 }
 
 async function viewbookings(){
@@ -111,6 +116,16 @@ async function booking_page(id){
 }
 
 async function display_results(results) {
+    // console.log(results);
+    let x = 0;
+    for (let result in results) {
+        x += 1;
+    }
+    if (x === 0){
+        document.getElementById("content").innerHTML = "<p class='text-danger'>No results found!</p>";
+        document.getElementById("content").innerHTML += "<button onclick='display_search()'>Back to Search</button>";
+        return;
+    }
     document.getElementById("content").innerHTML = await fetch('airportapp/search_results').then(
         (response) => {
             return response.text();

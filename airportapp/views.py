@@ -43,10 +43,11 @@ def details_page(request):
     return render(request, 'details.html', {})
 
 def num_bookings(request):
-    x = 0
+    max_id = 0
     for booking in Booking.objects.all():
-        x += 1
-    return JsonResponse({'id': x})
+        if booking.bookingID > max_id:
+            max_id = booking.bookingID
+    return JsonResponse({'id': (max_id + 1)})
 
 def get_schedule_by_id(sched_id):
     result = 0
