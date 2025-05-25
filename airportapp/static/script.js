@@ -70,11 +70,13 @@ async function viewbookings(){
         for(let x in flight_details_JSON){
             flight_details = flight_details_JSON[x];
         }
+        html_string += "<div class='bg-dark-subtle text-black'>";
         html_string += "<p>Booking ID = " + bookings[booking][0] +"</p>";
         html_string += "<p>Flight = " + flight_details +"</p>";
-        html_string += "<button onclick='cancel(";
+        html_string += "<button class='btn btn-primary' onclick='cancel(";
         html_string += bookings[booking][0];
         html_string += ")'>Cancel Booking</button>";
+        html_string += "</div><br><br>";
     }
     document.getElementById("my_bookings").innerHTML = html_string;
 }
@@ -112,18 +114,17 @@ async function booking_page(id){
             return response.text();
         }
     );
-    document.getElementById('content').innerHTML += "<button onClick=\'book(" + id + ")\'>Confirm</button>\n";
+    document.getElementById('content').innerHTML += "<button class='btn btn-primary' onClick=\'book(" + id + ")\'>Confirm</button>\n";
 }
 
 async function display_results(results) {
-    // console.log(results);
     let x = 0;
     for (let result in results) {
         x += 1;
     }
     if (x === 0){
         document.getElementById("content").innerHTML = "<p class='text-danger'>No results found!</p>";
-        document.getElementById("content").innerHTML += "<button onclick='display_search()'>Back to Search</button>";
+        document.getElementById("content").innerHTML += "<button class='btn btn-primary' onclick='display_search()'>Back to Search</button>";
         return;
     }
     document.getElementById("content").innerHTML = await fetch('airportapp/search_results').then(
@@ -146,7 +147,7 @@ async function display_results(results) {
                 return response.json();
             }
         )
-        results_html += "<div id='" + ids[i] + "'>" + flights[i];
+        results_html += "<div  class='bg-dark-subtle text-black' id='" + ids[i] + "'>" + flights[i];
         results_html += "<p>";
         results_html += "From: " + flights[i][0] + " to: " + flights[i][1];
         results_html += "<br>";
@@ -160,7 +161,7 @@ async function display_results(results) {
         results_html += "<br>";
         results_html += "Seats available: " + available_seats['available'] + " / " + flights[i][6];
         results_html += "</p>";
-        results_html += "<button "
+        results_html += "<button class='btn btn-primary' "
         if (available_seats['available'] <= 0){
             results_html += "disabled=true>No Available Seats</button>";
         } else{
@@ -168,7 +169,7 @@ async function display_results(results) {
             results_html += '"' + ids[i] + '"';
             results_html += ")'>Book</button>";
         }
-        results_html += "</div>";
+        results_html += "</div><br><br>";
 
     }
     document.getElementById('results').innerHTML = results_html;
@@ -222,7 +223,7 @@ async function populate_options() {
     let x = 0;
     for (let airport in airports){
         let id = 'origin-' + codes[x]
-        options += "<input id='"+ id + "' type='radio' name='origin' value='" + codes[x] + "'  onclick='originchecked()'>";
+        options += "<input class='form-check-input' id='"+ id + "' type='radio' name='origin' value='" + codes[x] + "'  onclick='originchecked()'>";
         options += airports[airport][0] += " (" + airports[airport][1] + ")";
         options += "</input><br>"
         x++;
@@ -230,7 +231,7 @@ async function populate_options() {
     x = 0;
     let destinations = ""
     for (let airport in airports){
-        destinations += "<input id='destination-"+ codes[x] + "' type='radio' name='destination' value='" + codes[x] + "' required>";
+        destinations += "<input class='form-check-input' id='destination-"+ codes[x] + "' type='radio' name='destination' value='" + codes[x] + "' required>";
         destinations += airports[airport][0] += " (" + airports[airport][1] + ")";
         destinations += "</input><br>"
         x++;
