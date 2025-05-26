@@ -81,6 +81,57 @@ async function viewbookings(){
     document.getElementById("my_bookings").innerHTML = html_string;
 }
 
+async function invoice(booking_id, schedule_id){
+    document.getElementById('content').innerHTML = await fetch('airportapp/display_invoice').then(
+        (response) => {
+            return response.text();
+        }
+    );
+    let details = await fetch('airportapp/flight_details', {method: 'POST', body:JSON.stringify({scheduleID: schedule_id})}).then(
+        (response) => {
+            return response.json();
+        }
+    );
+    let depdate;
+    let arrdate;
+    let price;
+    let depairport;
+    let arrairport;
+    let departure_airport_name;
+    let arrival_airport_name;
+    for (let x in details){
+        depdate = details[x][4];
+        arrdate = details[x][5];
+        price = details[x][8];
+        depairport = details[x][1];
+        arrairport = details[x][2];
+    }
+    let request = JSON.stringify({code: depairport});
+    let departportjson =  await fetch('airportapp/get_airport_by_code', {method: "POST", body: request}).then(
+        (response) => {
+            return response.json();
+        }
+    );
+    for (let x in departportjson){
+        departure_airport_name = departportjson[x][1]
+    }
+    request = JSON.stringify({code: arrairport});
+    let arrivalportjson =  await fetch('airportapp/get_airport_by_code', {method: "POST", body: request}).then(
+        (response) => {
+            return response.json();
+        }
+    );
+    for (let x in arrivalportjson){
+        arrival_airport_name = arrivalportjson[x][1]
+    }
+    document.getElementById('bookingid').innerHTML = booking_id;
+    document.getElementById('departuredate').innerHTML = depdate;
+    document.getElementById('arrivaldate').innerHTML = arrdate;
+    document.getElementById('depairportname').innerHTML = departure_airport_name;
+    document.getElementById('arrairportname').innerHTML = arrival_airport_name;
+    document.getElementById('price').innerHTML += price;
+}
+
 async function book(flight_id){
     let customer_id = document.getElementById('custid').value;
     let bookings_json = await fetch('airportapp/num_bookings').then(
@@ -104,7 +155,7 @@ async function book(flight_id){
         document.getElementById('content').innerHTML += "<p class='text-danger'>There was an issue creating your booking, make sure your customer ID is correct.</p>";
 
     } else{
-        await display_search();
+        await invoice(booking_id, flight_id);
     }
 }
 

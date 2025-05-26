@@ -16,4 +16,6 @@ urlpatterns = [
     path('customer_bookings', views.customer_bookings, name='customer_bookings'),
     path('flight_details', views.flight_details, name='flight_details'),
     path('delete_booking', views.delete_booking, name='delete_booking'),
+    path('display_invoice', views.display_invoice, name='display_invoice'),
+    path('get_airport_by_code', views.get_airport_by_code, name='get_airport_by_code'),
 ]

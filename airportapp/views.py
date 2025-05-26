@@ -17,18 +17,26 @@ def search_form(request):
 def display_search_results(request):
     return render(request, 'searchresults.html', {})
 
+def display_invoice(request):
+    return render(request, 'invoice.html', {})
+
 @csrf_exempt
 def search(request):
     start_date = request.GET.get('start_date')
-    print("test")
-    print(start_date)
     end_date = request.GET.get('end_date')
     origin = request.GET.get('origin')
     destination = request.GET.get('destination')
     flights = {}
     for flight in Schedule.objects.filter(departureDate__range=(start_date, end_date), origin=origin, destination=destination):
-        flights[flight.scheduleID] = flight.origin.code, flight.destination.code,  flight.flightNumber, flight.departureDate, flight.arrivalDate, flight.flightTime, flight.seats
+        flights[flight.scheduleID] = flight.origin.code, flight.destination.code,  flight.flightNumber, flight.departureDate, flight.arrivalDate, flight.flightTime, flight.seats, flight.price
     return JsonResponse(flights)
+
+@csrf_exempt
+def get_airport_by_code(request):
+    code = json.loads(request.body)['code']
+    code = code.upper().strip()
+    airport = Airport.objects.get(code=code)
+    return JsonResponse({airport.code: (airport.code, airport.name, airport.region)})
 
 def airports(request):
     airport_data = {}
@@ -74,7 +82,7 @@ def flight_details(request):
     schedule_id = json.loads(request.body)['scheduleID']
     schedule = {}
     for flight in Schedule.objects.filter(scheduleID=schedule_id):
-        schedule[flight.scheduleID] = flight.scheduleID, flight.origin.code, flight.destination.code, flight.flightNumber, flight.departureDate, flight.arrivalDate, flight.flightTime, flight.seats
+        schedule[flight.scheduleID] =  flight.scheduleID, flight.origin.code, flight.destination.code, flight.flightNumber, flight.departureDate, flight.arrivalDate, flight.flightTime, flight.seats, flight.price
     return JsonResponse(schedule)
 
 @csrf_exempt
@@ -90,8 +98,6 @@ def seats_available(request):
 
 @csrf_exempt
 def book(request):
-    print("TEST!!!!!!!")
-    print(json.loads(request.body))
     data = json.loads(request.body)
     booking = Booking(
         bookingID = data['bookingID'],
