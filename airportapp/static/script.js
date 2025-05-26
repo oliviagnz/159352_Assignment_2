@@ -39,7 +39,6 @@ async function cancel(id){
             return response;
         }
     );
-    console.log(resp);
     if(resp.ok){
         window.alert("Your booking of id " + id + " was successfully cancelled.");
         await viewbookings();
@@ -365,7 +364,6 @@ async function populate_options() {
         destinations += "</input><br>"
         x++;
     }
-    console.log(options);
 
 
     document.getElementById("origin").innerHTML = options;
