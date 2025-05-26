@@ -70,12 +70,49 @@ async function viewbookings(){
         for(let x in flight_details_JSON){
             flight_details = flight_details_JSON[x];
         }
+        let depairport = await fetch('airportapp/get_airport_by_code', {method: 'POST', body: JSON.stringify({code: flight_details[1]})}).then(
+            (response) => {
+                return response.json();
+            }
+        );
+        let arrairport = await fetch('airportapp/get_airport_by_code', {method: 'POST', body: JSON.stringify({code: flight_details[2]})}).then(
+            (response) => {
+                return response.json();
+            }
+        );
+        let depairportname = "";
+        let arrairportname = "";
+        for(let x in depairport){
+            depairportname = depairport[x][1];
+        }
+        for(let x in arrairport){
+            arrairportname = arrairport[x][1];
+        }
+        let d = new Date(flight_details[4]);
+        let depdate = d.toDateString();
+        let deptime = d.toTimeString();
+
+        let a = new Date(flight_details[5]);
+        let arrdate = a.toDateString();
+        let arrtime = a.toTimeString();
+
         html_string += "<div class='bg-dark-subtle text-black'>";
-        html_string += "<p>Booking ID = " + bookings[booking][0] +"</p>";
-        html_string += "<p>Flight = " + flight_details +"</p>";
+        html_string += "<h2>Your Booking ID is " + bookings[booking][0] +"</h2>";
+        html_string += "<p><b>Departure Details</b></p>";
+        html_string += "<p>Departure Airport: " + depairportname + "</p>"
+        html_string += "<p>Departure Date: " + depdate + "</p>";
+        html_string += "<p>Departure Time: " + deptime + "</p>";
+        html_string += "<p><b>Arrival Details</b></p>";
+        html_string += "<p>Destination Airport: " + arrairportname + "</p>"
+        html_string += "<p>Arrival Date: " + arrdate + "</p>";
+        html_string += "<p>Arrival Time: " + arrtime + "</p>";
+        html_string += "<p><b>Flight Details</b></p>";
+        html_string += "<p>Flight duration: " + flight_details[6] + "</p>"
+        html_string += "<p>Flight number: " + flight_details[3] + "</p>"
+        html_string += "<p>Ticket price: $" + flight_details[8] + "</p>"
         html_string += "<button class='btn btn-primary' onclick='cancel(";
         html_string += bookings[booking][0];
-        html_string += ")'>Cancel Booking</button>";
+        html_string += ")'>Cancel Booking</button><br><br>";
         html_string += "</div><br><br>";
     }
     document.getElementById("my_bookings").innerHTML = html_string;
