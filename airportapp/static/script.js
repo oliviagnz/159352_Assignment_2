@@ -41,6 +41,7 @@ async function cancel(id){
     );
     console.log(resp);
     if(resp.ok){
+        window.alert("Your booking of id " + id + " was successfully cancelled.");
         await viewbookings();
     } else {
         document.getElementById("my_bookings").innerHTML += "<p class='text-danger'>There was an error cancelling your booking, please try again.</p>";
@@ -60,7 +61,9 @@ async function viewbookings(){
         bookings.push(bookings_json[booking]);
     }
     let html_string = "";
+    let count = 0;
     for (let booking in bookings){
+        count += 1;
         let flight_details_JSON = await fetch('airportapp/flight_details', {method: 'POST', body: JSON.stringify({scheduleID: bookings[booking][1]})}).then(
             (response) => {
                 return response.json();
@@ -116,6 +119,9 @@ async function viewbookings(){
         html_string += "</div><br><br>";
     }
     document.getElementById("my_bookings").innerHTML = html_string;
+    if (count === 0) {
+        document.getElementById("my_bookings").innerHTML = "<p class='text-info'>No bookings were found for this user!</p>"
+    }
 }
 
 async function invoice(booking_id, schedule_id){
