@@ -216,6 +216,13 @@ async function display_results(results) {
         for (x in arrivaljson){
             arrregion = arrivaljson[x][2];
         }
+
+        let d = new Date(flights[i][3]);
+        let depdate = d.toDateString();
+        let deptime = d.toTimeString();
+        let a = new Date(flights[i][4]);
+        let arrdate = (a).toDateString();
+        let arrtime = a.toTimeString();
         results_html += "<div  class='bg-dark-subtle text-black' id='" + ids[i] + "'>";
         results_html += "<h2>"
         results_html += "From: " + depregion + " to: " + arrregion;
@@ -224,9 +231,9 @@ async function display_results(results) {
         results_html += "<br>";
         results_html += "Flight number: " + flights[i][2];
         results_html += "<br>";
-        results_html += "Departure Date: " + flights[i][3];
+        results_html += "Departure Date: " + depdate + " (" + deptime + ")";
         results_html += "<br>";
-        results_html += "Arrival Date: " + flights[i][4];
+        results_html += "Arrival Date: " + arrdate + " (" + arrtime + ")";
         results_html += "<br>";
         results_html += "Flight Duration: " + flights[i][5];
         results_html += "<br>";
