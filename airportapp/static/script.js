@@ -106,6 +106,12 @@ async function invoice(booking_id, schedule_id){
         depairport = details[x][1];
         arrairport = details[x][2];
     }
+    let d = new Date(depdate);
+    let ddate = d.toDateString();
+    let dtime = d.toTimeString();
+    let a = new Date(arrdate);
+    let adate = a.toDateString();
+    let atime = a.toTimeString();
     let request = JSON.stringify({code: depairport});
     let departportjson =  await fetch('airportapp/get_airport_by_code', {method: "POST", body: request}).then(
         (response) => {
@@ -125,8 +131,8 @@ async function invoice(booking_id, schedule_id){
         arrival_airport_name = arrivalportjson[x][1]
     }
     document.getElementById('bookingid').innerHTML = booking_id;
-    document.getElementById('departuredate').innerHTML = depdate;
-    document.getElementById('arrivaldate').innerHTML = arrdate;
+    document.getElementById('departuredate').innerHTML = ddate + " " + dtime;
+    document.getElementById('arrivaldate').innerHTML = adate + " " + atime;
     document.getElementById('depairportname').innerHTML = departure_airport_name;
     document.getElementById('arrairportname').innerHTML = arrival_airport_name;
     document.getElementById('price').innerHTML += price;
