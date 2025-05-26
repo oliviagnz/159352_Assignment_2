@@ -197,10 +197,30 @@ async function display_results(results) {
             (response) => {
                 return response.json();
             }
-        )
-        results_html += "<div  class='bg-dark-subtle text-black' id='" + ids[i] + "'>" + flights[i];
+        );
+        let departurejson = await fetch('airportapp/get_airport_by_code', {method: "POST", body: JSON.stringify({code: flights[i][0]})}).then(
+            (response) => {
+                return response.json();
+            }
+        );
+        let arrivaljson = await fetch('airportapp/get_airport_by_code', {method: "POST", body: JSON.stringify({code: flights[i][1]})}).then(
+            (response) => {
+                return response.json();
+            }
+        );
+        let depregion = "";
+        let arrregion = "";
+        for (x in departurejson){
+            depregion = departurejson[x][2];
+        }
+        for (x in arrivaljson){
+            arrregion = arrivaljson[x][2];
+        }
+        results_html += "<div  class='bg-dark-subtle text-black' id='" + ids[i] + "'>";
+        results_html += "<h2>"
+        results_html += "From: " + depregion + " to: " + arrregion;
+        results_html += "</h2>"
         results_html += "<p>";
-        results_html += "From: " + flights[i][0] + " to: " + flights[i][1];
         results_html += "<br>";
         results_html += "Flight number: " + flights[i][2];
         results_html += "<br>";
@@ -208,9 +228,11 @@ async function display_results(results) {
         results_html += "<br>";
         results_html += "Arrival Date: " + flights[i][4];
         results_html += "<br>";
-        results_html += "Flight Duration: " + flights[i][5]
+        results_html += "Flight Duration: " + flights[i][5];
         results_html += "<br>";
         results_html += "Seats available: " + available_seats['available'] + " / " + flights[i][6];
+        results_html += "<br>";
+        results_html += "Price: $" + flights[i][7];
         results_html += "</p>";
         results_html += "<button class='btn btn-primary' "
         if (available_seats['available'] <= 0){
@@ -218,7 +240,7 @@ async function display_results(results) {
         } else{
             results_html += "onclick='booking_page(";
             results_html += '"' + ids[i] + '"';
-            results_html += ")'>Book</button>";
+            results_html += ")'>Book</button><br><br>";
         }
         results_html += "</div><br><br>";
 
