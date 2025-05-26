@@ -18,6 +18,7 @@ class Schedule(models.Model):
     arrivalDate = models.DateTimeField()
     flightTime = models.TimeField()
     seats = models.IntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=100)
     class Meta:
         db_table = 'Schedule'
 

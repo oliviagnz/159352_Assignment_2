@@ -1,5 +1,6 @@
 import random
 import os
+
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'assignment2.settings')
 import django
 django.setup()
@@ -36,6 +37,22 @@ def populate_customers():
         print(info)
         c = models.Customer(*info)
         c.save()
+
+def update_prices():
+    # prices separate to allow easy updates for sales etc.
+    flights = models.Schedule.objects.all()
+    for flight in flights:
+        if flight.flightNumber in (1,2,3,4):
+            flight.price = 50
+        elif flight.flightNumber in (5,7):
+            flight.price = 74.99
+        elif flight.flightNumber in (8,6):
+            flight.price = 99.95
+        elif flight.flightNumber in (9,10):
+            flight.price = 125
+        else:
+            flight.price = 199.99
+        flight.save()
 
 def populate_schedule():
     # SCHEDULE (ALL TIMES LISTED IN LOCAL TIMEZONE):
@@ -287,9 +304,10 @@ def populate_schedule():
 
 
 def main():
-    populate_airports()
-    populate_customers()
-    populate_schedule()
+    # populate_airports()
+    # populate_customers()
+    # populate_schedule()
+    update_prices()
 
 if __name__ == '__main__':
     main()
